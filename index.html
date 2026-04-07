@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tasty Bytes – Delight in Every Bite</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --red:    #D4182A;
+      --red-dk: #A8101F;
+      --yellow: #FFD400;
+      --cream:  #FFF8EE;
+      --dark:   #1A0A00;
+      --card-bg: #ffffff;
+      --shadow: 0 4px 24px rgba(0,0,0,0.13);
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--cream);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0 0 48px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* ── background decorative blobs ── */
+    body::before {
+      content: '';
+      position: fixed;
+      top: -120px; right: -120px;
+      width: 420px; height: 420px;
+      background: radial-gradient(circle, rgba(212,24,42,0.12), transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+    }
+    body::after {
+      content: '';
+      position: fixed;
+      bottom: -100px; left: -100px;
+      width: 360px; height: 360px;
+      background: radial-gradient(circle, rgba(255,212,0,0.15), transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── hero header ── */
+    .hero {
+      width: 100%;
+      background: linear-gradient(160deg, var(--red-dk) 0%, var(--red) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 36px 24px 48px;
+      position: relative;
+      z-index: 1;
+      clip-path: ellipse(110% 100% at 50% 0%);
+      padding-bottom: 64px;
+    }
+
+    .hero-logo {
+      width: min(360px, 92vw);
+      height: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 24px rgba(0,0,0,0.45)) drop-shadow(0 2px 6px rgba(0,0,0,0.3));
+      margin-bottom: 0;
+    }
+
+    .hero-tagline {
+      margin-top: 4px;
+      transform: translateY(-28px);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: rgba(255,255,255,0.82);
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      text-align: center;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-top: 16px;
+    }
+
+    .hero-tag {
+      background: rgba(255,255,255,0.15);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border: 1px solid rgba(255,255,255,0.25);
+    }
+
+    .veg-badge {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 16px;
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 999px;
+      padding: 5px 14px 5px 8px;
+    }
+    .veg-dot {
+      width: 18px; height: 18px;
+      border: 2px solid #22a045;
+      border-radius: 3px;
+      display: flex; align-items: center; justify-content: center;
+      background: #fff;
+      flex-shrink: 0;
+    }
+    .veg-dot span {
+      width: 8px; height: 8px;
+      background: #22a045;
+      border-radius: 50%;
+      display: block;
+    }
+    .veg-text {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* ── trust badge ── */
+    .trust-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      color: var(--yellow);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+    .trust-row .stars { font-size: 0.9rem; }
+
+    /* ── main content wrapper ── */
+    .content {
+      width: 100%;
+      max-width: 480px;
+      padding: 0 16px;
+      margin-top: 0px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ── section label ── */
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #888;
+      margin: 28px 0 12px;
+    }
+    .section-label::before,
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: #ddd;
+    }
+
+    /* ── link cards ── */
+    .link-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--card-bg);
+      border-radius: 18px;
+      padding: 14px 18px;
+      margin-bottom: 12px;
+      text-decoration: none;
+      color: var(--dark);
+      box-shadow: var(--shadow);
+      border: 2px solid transparent;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .link-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(212,24,42,0.04), transparent);
+      opacity: 0;
+      transition: opacity 0.18s;
+    }
+
+    .link-card:hover {
+      transform: translateY(-3px) scale(1.01);
+      box-shadow: 0 10px 32px rgba(0,0,0,0.16);
+      border-color: var(--red);
+    }
+    .link-card:hover::before { opacity: 1; }
+    .link-card:active { transform: scale(0.98); }
+
+    .card-icon {
+      width: 50px; height: 50px;
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      font-size: 1.5rem;
+    }
+
+    .card-text { flex: 1; }
+    .card-title {
+      font-size: 1rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+    .card-sub {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #888;
+      margin-top: 2px;
+    }
+
+    .card-arrow {
+      font-size: 1.1rem;
+      color: #ccc;
+      transition: color 0.18s, transform 0.18s;
+    }
+    .link-card:hover .card-arrow {
+      color: var(--red);
+      transform: translateX(4px);
+    }
+
+    /* icon backgrounds */
+    .ic-maps    { background: #e8f4fd; }
+    .ic-swiggy  { background: #fff1e8; }
+    .ic-zomato  { background: #fde8e8; }
+    .ic-insta   { background: linear-gradient(135deg, #f9e4b7, #fbbad4, #c9a4f4); }
+    .ic-fb      { background: #e8eef8; }
+
+    /* ── location combo card ── */
+    .location-card {
+      background: var(--card-bg);
+      border-radius: 18px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+      border: 2px solid transparent;
+      overflow: hidden;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .location-card:hover {
+      transform: translateY(-3px) scale(1.01);
+      box-shadow: 0 10px 32px rgba(0,0,0,0.16);
+      border-color: var(--red);
+    }
+    .location-card:active { transform: scale(0.98); }
+
+    .location-main {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 18px 12px;
+      text-decoration: none;
+      color: var(--dark);
+    }
+    .location-main:hover .card-title { color: var(--red); }
+    .location-main:hover .card-arrow { color: var(--red); transform: translateX(3px); }
+
+    .location-divider {
+      height: 1px;
+      background: #f0f0f0;
+      margin: 0 18px;
+    }
+
+    .location-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .loc-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 11px 8px;
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      transition: background 0.15s, color 0.15s;
+    }
+    .loc-btn-directions {
+      color: #3a7bd5;
+      border-right: 1px solid #f0f0f0;
+    }
+    .loc-btn-directions:hover { background: #f0f5ff; }
+
+    .loc-btn-review {
+      color: #c07800;
+    }
+    .loc-btn-review:hover { background: #fffbee; }
+
+    .loc-btn svg { flex-shrink: 0; }
+
+    /* swiggy/zomato logo images */
+    .logo-img {
+      width: 32px; height: 32px;
+      object-fit: contain;
+      border-radius: 6px;
+    }
+
+    /* ── footer ── */
+    .footer {
+      margin-top: 40px;
+      text-align: center;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #bbb;
+      letter-spacing: 0.05em;
+    }
+    .footer span { color: var(--red); }
+
+    /* ── floating food emojis (decorative) ── */
+    .floaters {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .floater {
+      position: absolute;
+      font-size: 1.6rem;
+      opacity: 0.06;
+      animation: floatUp linear infinite;
+    }
+    @keyframes floatUp {
+      0%   { transform: translateY(0) rotate(0deg);   opacity: 0;    }
+      10%  { opacity: 0.06; }
+      90%  { opacity: 0.06; }
+      100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- decorative floating food -->
+  <div class="floaters" aria-hidden="true">
+    <div class="floater" style="left:8%;  animation-duration:18s; animation-delay:0s;   top:90%;">🍔</div>
+    <div class="floater" style="left:22%; animation-duration:22s; animation-delay:4s;   top:95%;">🍕</div>
+    <div class="floater" style="left:38%; animation-duration:16s; animation-delay:2s;   top:88%;">🌯</div>
+    <div class="floater" style="left:55%; animation-duration:20s; animation-delay:7s;   top:92%;">🍦</div>
+    <div class="floater" style="left:70%; animation-duration:24s; animation-delay:1s;   top:85%;">🥪</div>
+    <div class="floater" style="left:85%; animation-duration:17s; animation-delay:5s;   top:93%;">🍟</div>
+  </div>
+
+  <!-- hero -->
+  <header class="hero">
+    <img
+      src="logo.png"
+      alt="Tasty Bytes – Delight in Every Bite"
+      class="hero-logo"
+    />
+    <p class="hero-tagline">Delight in Every Bite</p>
+
+    <div class="veg-badge">
+      <div class="veg-dot"><span></span></div>
+      <span class="veg-text">100% Pure Vegetarian</span>
+    </div>
+
+    <div class="trust-row">
+      <span class="stars">★★★★★</span>
+      <span>13 Years of Trust</span>
+    </div>
+
+    <div class="hero-tags">
+      <span class="hero-tag">Burgers</span>
+      <span class="hero-tag">Wraps</span>
+      <span class="hero-tag">Sandwiches</span>
+      <span class="hero-tag">Pizza</span>
+      <span class="hero-tag">Ice Creams</span>
+      <span class="hero-tag">French Fries</span>
+    </div>
+  </header>
+
+  <!-- links -->
+  <main class="content">
+
+    <!-- ORDER ONLINE -->
+    <div class="section-label">Order Online</div>
+
+    <a class="link-card" href="https://www.swiggy.com/menu/253149?source=sharing" target="_blank" rel="noopener">
+      <div class="card-icon ic-swiggy">
+        <svg width="32" height="32" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="100" height="100" rx="16" fill="#FC8019"/>
+          <text x="50%" y="62%" dominant-baseline="middle" text-anchor="middle" font-size="44" font-family="Arial Black,sans-serif" font-weight="900" fill="white">S</text>
+        </svg>
+      </div>
+      <div class="card-text">
+        <div class="card-title">Order on Swiggy</div>
+        <div class="card-sub">Fast delivery to your door</div>
+      </div>
+      <span class="card-arrow">›</span>
+    </a>
+
+    <a class="link-card" href="https://link.zomato.com/xqzv/rshare?id=1018888026a6b9378" target="_blank" rel="noopener">
+      <div class="card-icon ic-zomato">
+        <svg width="32" height="32" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="100" height="100" rx="16" fill="#E23744"/>
+          <text x="50%" y="62%" dominant-baseline="middle" text-anchor="middle" font-size="44" font-family="Arial Black,sans-serif" font-weight="900" fill="white">Z</text>
+        </svg>
+      </div>
+      <div class="card-text">
+        <div class="card-title">Order on Zomato</div>
+        <div class="card-sub">Ratings, reviews &amp; delivery</div>
+      </div>
+      <span class="card-arrow">›</span>
+    </a>
+
+    <!-- FIND US -->
+    <div class="section-label">Find Us</div>
+
+    <!-- Mantri Square -->
+    <div class="location-card">
+      <a class="location-main" href="https://maps.app.goo.gl/U46FqNMV52A5AkZo8" target="_blank" rel="noopener">
+        <div class="card-icon ic-maps">
+          <svg width="32" height="32" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M24 8C16.27 8 10 14.27 10 22c0 12 14 26 14 26s14-14 14-26c0-7.73-6.27-14-14-14z" fill="#EA4335"/>
+            <circle cx="24" cy="22" r="5.5" fill="white"/>
+          </svg>
+        </div>
+        <div class="card-text">
+          <div class="card-title">Mantri Square Metro Station</div>
+          <div class="card-sub">Sampige Road, Malleshwaram</div>
+        </div>
+        <span class="card-arrow">›</span>
+      </a>
+      <div class="location-divider"></div>
+      <div class="location-actions">
+        <a class="loc-btn loc-btn-directions" href="https://maps.app.goo.gl/U46FqNMV52A5AkZo8" target="_blank" rel="noopener">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+          Get Directions
+        </a>
+        <a class="loc-btn loc-btn-review" href="https://search.google.com/local/writereview?placeid=ChIJz5rBQpMXrjsRJTMHEW0TpsU" target="_blank" rel="noopener">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          Rate on Google
+        </a>
+      </div>
+    </div>
+
+    <!-- 11th Cross -->
+    <div class="location-card">
+      <a class="location-main" href="https://maps.app.goo.gl/1LRuXstHngufEkQY7" target="_blank" rel="noopener">
+        <div class="card-icon ic-maps">
+          <svg width="32" height="32" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M24 8C16.27 8 10 14.27 10 22c0 12 14 26 14 26s14-14 14-26c0-7.73-6.27-14-14-14z" fill="#EA4335"/>
+            <circle cx="24" cy="22" r="5.5" fill="white"/>
+          </svg>
+        </div>
+        <div class="card-text">
+          <div class="card-title">11th Cross Junction</div>
+          <div class="card-sub">Sampige Road, Malleshwaram</div>
+        </div>
+        <span class="card-arrow">›</span>
+      </a>
+      <div class="location-divider"></div>
+      <div class="location-actions">
+        <a class="loc-btn loc-btn-directions" href="https://maps.app.goo.gl/1LRuXstHngufEkQY7" target="_blank" rel="noopener">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+          Get Directions
+        </a>
+        <a class="loc-btn loc-btn-review" href="https://search.google.com/local/writereview?placeid=ChIJfzsCuy8WrjsREx5y4bmFokA" target="_blank" rel="noopener">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          Rate on Google
+        </a>
+      </div>
+    </div>
+
+    <!-- FOLLOW US -->
+    <div class="section-label">Follow Us</div>
+
+    <a class="link-card" href="https://www.instagram.com/tastybytesindia?igsh=MW96ZmE3Y3BuYTk0Mg==" target="_blank" rel="noopener">
+      <div class="card-icon ic-insta">
+        <svg width="32" height="32" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="48" height="48" rx="12" fill="url(#igGrad)"/>
+          <defs>
+            <radialGradient id="igGrad" cx="30%" cy="107%" r="130%">
+              <stop offset="0%" stop-color="#ffd676"/>
+              <stop offset="25%" stop-color="#f9a844"/>
+              <stop offset="52%" stop-color="#e1306c"/>
+              <stop offset="74%" stop-color="#833ab4"/>
+              <stop offset="100%" stop-color="#4060d4"/>
+            </radialGradient>
+          </defs>
+          <rect x="12" y="12" width="24" height="24" rx="7" stroke="white" stroke-width="2.5" fill="none"/>
+          <circle cx="24" cy="24" r="6" stroke="white" stroke-width="2.5" fill="none"/>
+          <circle cx="32.5" cy="15.5" r="1.8" fill="white"/>
+        </svg>
+      </div>
+      <div class="card-text">
+        <div class="card-title">Instagram</div>
+        <div class="card-sub">@tastybytesindia</div>
+      </div>
+      <span class="card-arrow">›</span>
+    </a>
+
+    <a class="link-card" href="https://www.facebook.com/tastybytes.india" target="_blank" rel="noopener">
+      <div class="card-icon ic-fb">
+        <svg width="32" height="32" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="48" height="48" rx="12" fill="#1877F2"/>
+          <path d="M30 10h-4c-3.31 0-6 2.69-6 6v4h-4v5h4v13h5V25h4l1-5h-5v-3c0-.55.45-1 1-1h4v-6z" fill="white"/>
+        </svg>
+      </div>
+      <div class="card-text">
+        <div class="card-title">Facebook</div>
+        <div class="card-sub">tastybytes.india</div>
+      </div>
+      <span class="card-arrow">›</span>
+    </a>
+
+  </main>
+
+  <footer class="footer">
+    Made with <span>♥</span> for Tasty Bytes &nbsp;·&nbsp; Delight in Every Bite
+  </footer>
+
+</body>
+</html>
